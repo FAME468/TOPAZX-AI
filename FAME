@@ -1,1 +1,159 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOPAZX AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080a10;
+  color:white;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  padding:25px 18px;
+}
+header{text-align:center;padding:25px 0 35px}
+.logo{
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+.logo span{color:#36a8ff}
+.tagline{color:#8994a8;margin-top:9px;font-size:12px;letter-spacing:2px}
+.container{max-width:520px;margin:auto}
+h2{font-size:25px;margin-bottom:10px}
+.description{color:#929bad;font-size:14px;line-height:1.6;margin-bottom:25px}
+.upload{
+  border:1px dashed #397bb8;
+  border-radius:16px;
+  padding:35px 15px;
+  text-align:center;
+  background:#101725;
+}
+.upload-icon{font-size:40px;margin-bottom:15px}
+.upload p{color:#aab5c7;font-size:13px;margin-top:10px}
+input[type=file]{display:none}
+.choose{
+  display:inline-block;
+  margin-top:20px;
+  background:#238bea;
+  color:white;
+  padding:13px 24px;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:14px;
+}
+#filename{margin-top:15px;color:#58baff;font-size:13px}
+.settings{margin-top:25px}
+label.title{display:block;margin-bottom:12px;font-weight:bold}
+select{
+  width:100%;
+  background:#121a28;
+  color:white;
+  border:1px solid #29384d;
+  padding:15px;
+  border-radius:9px;
+  font-size:14px;
+}
+.enhance{
+  width:100%;
+  margin-top:25px;
+  border:0;
+  border-radius:10px;
+  padding:17px;
+  color:white;
+  background:linear-gradient(100deg,#0879e8,#6c50ef);
+  font-size:16px;
+  font-weight:bold;
+}
+#status{
+  color:#8fa3ba;
+  text-align:center;
+  margin-top:18px;
+  font-size:13px;
+  line-height:1.5;
+}
+footer{text-align:center;color:#566174;font-size:11px;margin-top:55px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TOPAZ<span>X</span> AI</div>
+  <div class="tagline">NEXT GENERATION VIDEO ENHANCEMENT</div>
+</header>
+
+<div class="container">
+  <h2>Enhance your footage.</h2>
+  <p class="description">
+    Your personal video enhancement workspace.
+    Prepare your football clips for a cleaner, sharper look.
+  </p>
+
+  <div class="upload">
+    <div class="upload-icon">✦</div>
+    <strong>Upload your video</strong>
+    <p>Select a clip from your camera roll</p>
+
+    <label class="choose" for="video">Choose video</label>
+    <input type="file" id="video" accept="video/*">
+    <div id="filename">No video selected</div>
+  </div>
+
+  <div class="settings">
+    <label class="title" for="preset">Enhancement preset</label>
+    <select id="preset">
+      <option value="natural">Natural clarity</option>
+      <option value="sharp">Ultra sharp</option>
+      <option value="smooth">Smooth face look</option>
+      <option value="cinematic">Cinematic detail</option>
+    </select>
+  </div>
+
+  <div class="settings">
+    <label class="title" for="quality">Output quality</label>
+    <select id="quality">
+      <option>1080p</option>
+      <option>4K</option>
+    </select>
+  </div>
+
+  <button class="enhance" onclick="enhanceVideo()">
+    ✦ ENHANCE VIDEO
+  </button>
+
+  <div id="status">
+    Ready to enhance your next edit.
+  </div>
+</div>
+
+<footer>TOPAZX AI · YOUR FOOTAGE, REIMAGINED</footer>
+
+<script>
+const videoInput = document.getElementById("video");
+const status = document.getElementById("status");
+
+videoInput.addEventListener("change", function(){
+  const file = this.files[0];
+  if(file){
+    document.getElementById("filename").textContent = file.name;
+    status.textContent = "Video selected successfully.";
+  }
+});
+
+function enhanceVideo(){
+  if(!videoInput.files.length){
+    status.textContent = "Please select a video first.";
+    return;
+  }
+
+  status.textContent =
+    "Your video is selected! AI processing is not connected yet. This is our first website prototype.";
+}
+</script>
+
+</body>
+</html>
+
